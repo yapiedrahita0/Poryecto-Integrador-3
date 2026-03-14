@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeBalance — Design System & Wireframes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0c0f0d;
+      --surface:  #141a15;
+      --s2:       #1a231b;
+      --s3:       #202d21;
+      --border:   rgba(255,255,255,.07);
+      --sage:     #7fa882;
+      --sage-lt:  #a8c9ab;
+      --sage-dim: rgba(127,168,130,.13);
+      --amber:    #c9994a;
+      --amber-dim:rgba(201,153,74,.12);
+      --rose:     #c97a7a;
+      --sky:      #7aadc9;
+      --text:     #e8ede9;
+      --muted:    #8a9e8c;
+      --dim:      #4a5e4c;
+      --cream:    #f5f0e8;
+      --earth:    #5c4a3a;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ══ COVER ══ */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 800px 500px at 20% 30%, rgba(127,168,130,.08) 0%, transparent 60%),
+        radial-gradient(ellipse 600px 400px at 80% 70%, rgba(201,153,74,.06) 0%, transparent 60%);
+    }
+    .cover-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(127,168,130,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(127,168,130,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .cover-content { position: relative; z-index: 1; }
+    .cover-badge {
+      display: inline-block;
+      background: var(--sage-dim);
+      border: 1px solid rgba(127,168,130,.25);
+      color: var(--sage-lt);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 28px;
+    }
+    .cover h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 300;
+      color: var(--text);
+      line-height: .95;
+      margin-bottom: 10px;
+    }
+    .cover h1 em { font-style: italic; color: var(--sage-lt); }
+    .cover-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 48px;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      display: flex; gap: 32px; justify-content: center; flex-wrap: wrap;
+    }
+    .cover-meta-item {
+      text-align: center;
+    }
+    .cover-meta-item .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--sage);
+    }
+    .cover-meta-item .lbl { font-size: .72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+    .cover-divider { width: 1px; background: var(--border); height: 40px; align-self: center; }
+
+    /* ══ NAV TABS ══ */
+    .sticky-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(12,15,13,.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex; align-items: center; gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      padding: 16px 18px;
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--dim);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all .2s;
+      background: none; border-top: none; border-left: none; border-right: none;
+      font-family: 'Outfit', sans-serif;
+    }
+    .nav-tab:hover { color: var(--muted); }
+    .nav-tab.active { color: var(--sage-lt); border-bottom-color: var(--sage); }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--text);
+      margin-right: 24px; white-space: nowrap;
+      padding: 16px 0;
+    }
+
+    /* ══ SECTION WRAPPER ══ */
+    .section {
+      padding: 80px 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .section-label {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300;
+      color: var(--dim); line-height: 1;
+    }
+    .section-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 400;
+      color: var(--text); line-height: 1.1;
+    }
+    .section-info p { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+    .section-divider {
+      height: 1px; background: var(--border); margin-bottom: 48px; margin-top: 20px;
+    }
+
+    /* ══ COLOR PALETTE ══ */
+    .palette { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .swatch {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border);
+      flex: 1; min-width: 120px;
+    }
+    .swatch-color { height: 80px; }
+    .swatch-info { padding: 12px 14px; background: var(--surface); }
+    .swatch-name { font-size: .78rem; font-weight: 600; color: var(--text); }
+    .swatch-hex { font-size: .7rem; color: var(--dim); font-family: monospace; margin-top: 2px; }
+    .swatch-use { font-size: .68rem; color: var(--muted); margin-top: 4px; }
+
+    /* ══ TYPOGRAPHY ══ */
+    .type-samples { display: flex; flex-direction: column; gap: 20px; }
+    .type-row {
+      display: grid; grid-template-columns: 160px 1fr;
+      align-items: baseline; gap: 24px;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .type-meta { }
+    .type-meta .tm-name { font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    .type-meta .tm-spec { font-size: .68rem; color: var(--dim); margin-top: 4px; font-family: monospace; }
+
+    /* ══ SCREEN FRAMES ══ */
+    .screens-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 28px;
+    }
+    .screen-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .screen-card:hover { border-color: rgba(127,168,130,.25); transform: translateY(-3px); }
+
+    .screen-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .screen-title { font-size: .85rem; font-weight: 600; color: var(--text); }
+    .screen-badge {
+      font-size: .65rem; padding: 3px 9px; border-radius: 99px; font-weight: 600;
+    }
+    .sb-done  { background: var(--sage-dim);  color: var(--sage-lt); }
+    .sb-wip   { background: var(--amber-dim); color: var(--amber); }
+    .sb-next  { background: rgba(122,173,201,.12); color: var(--sky); }
+
+    .screen-preview {
+      position: relative;
+      background: var(--s2);
+      min-height: 260px;
+      overflow: hidden;
+    }
+
+    /* ──────── MOCK UI COMPONENTS ──────── */
+
+    /* Auth mock */
+    .mock-auth {
+      padding: 24px 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+    }
+    .mock-logo-box {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--sage), #4a6e4d);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mock-logo-box svg { width: 16px; height: 16px; color: white; }
+    .mock-title-lg {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--text); margin-bottom: 2px;
+    }
+    .mock-sub-sm { font-size: .6rem; color: var(--dim); margin-bottom: 14px; }
+    .mock-tabs-row {
+      display: flex; width: 100%; gap: 4px;
+      background: var(--s3); border-radius: 8px; padding: 3px; margin-bottom: 14px;
+    }
+    .mock-tab { flex: 1; padding: 6px; border-radius: 6px; font-size: .65rem; text-align: center; color: var(--dim); }
+    .mock-tab.on { background: var(--surface); color: var(--text); }
+    .mock-field { width: 100%; margin-bottom: 8px; }
+    .mock-label { font-size: .55rem; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 3px; }
+    .mock-input {
+      width: 100%; height: 28px; background: var(--s3);
+      border: 1px solid var(--border); border-radius: 7px;
+    }
+    .mock-input.filled { border-color: var(--sage); background: rgba(127,168,130,.05); }
+    .mock-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-bottom: 8px; }
+    .mock-btn-p {
+      width: 100%; height: 32px; margin-top: 4px;
+      background: linear-gradient(135deg, var(--sage), #4a6e4d);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .68rem; color: white; font-weight: 600;
+    }
+    .mock-note { font-size: .55rem; color: var(--dim); margin-top: 8px; }
+    .mock-strength { display: flex; gap: 3px; width: 100%; margin: 3px 0 8px; }
+    .mock-strength span { flex: 1; height: 2px; border-radius: 99px; }
+    .ms-1 { background: var(--rose); }
+    .ms-2 { background: var(--amber); }
+    .ms-3, .ms-4 { background: var(--sage); }
+
+    /* Dashboard mock */
+    .mock-dash {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      height: 280px;
+      overflow: hidden;
+    }
+    .mock-sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 10px 6px;
+      display: flex; flex-direction: column; gap: 4px; align-items: center;
+    }
+    .mock-sb-logo {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--sage), #4a6e4d);
+      border-radius: 8px; margin-bottom: 10px;
+    }
+    .mock-sb-item {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--s2); display: flex; align-items: center; justify-content: center;
+    }
+    .mock-sb-item.on { background: var(--sage-dim); }
+    .mock-sb-dot { width: 14px; height: 14px; border-radius: 3px; background: var(--border); }
+    .mock-sb-dot.on { background: var(--sage); }
+    .mock-main { padding: 12px; overflow: hidden; }
+    .mock-topbar { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .mock-h { font-family: 'Cormorant Garamond', serif; font-size: .85rem; color: var(--text); }
+    .mock-date { font-size: .5rem; color: var(--dim); }
+    .mock-mood-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .mock-emojis { display: flex; gap: 4px; }
+    .mock-emoji-btn {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: var(--s3); display: flex; align-items: center;
+      justify-content: center; font-size: .7rem;
+    }
+    .mock-emoji-btn.on { background: var(--sage-dim); outline: 1px solid var(--sage); }
+    .mock-streak { text-align: center; }
+    .mock-streak-num { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--amber); }
+    .mock-streak-lbl { font-size: .45rem; color: var(--dim); }
+    .mock-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; margin-bottom: 8px; }
+    .mock-stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px;
+    }
+    .mock-stat-icon { width: 16px; height: 16px; border-radius: 4px; background: var(--sage-dim); margin-bottom: 4px; }
+    .mock-stat-val { font-family: 'Cormorant Garamond', serif; font-size: .9rem; color: var(--text); }
+    .mock-stat-lbl { font-size: .42rem; color: var(--dim); margin-top: 1px; }
+    .mock-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .mock-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px;
+    }
+    .mock-panel-title { font-size: .55rem; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .mock-session-item {
+      display: flex; align-items: center; gap: 5px;
+      background: var(--s2); border-radius: 5px; padding: 5px; margin-bottom: 4px;
+    }
+    .mock-session-thumb { width: 18px; height: 18px; border-radius: 5px; background: var(--sage-dim); font-size: .6rem; display:flex;align-items:center;justify-content:center; }
+    .mock-session-line { flex: 1; }
+    .mock-sl1 { height: 4px; background: var(--s3); border-radius: 99px; width: 70%; margin-bottom: 2px; }
+    .mock-sl2 { height: 3px; background: var(--border); border-radius: 99px; width: 45%; }
+    .mock-play { width: 14px; height: 14px; border-radius: 50%; background: var(--sage-dim); }
+    .mock-chart-bars { display: flex; align-items: flex-end; gap: 3px; height: 50px; }
+    .mock-bar { flex: 1; border-radius: 3px 3px 0 0; background: var(--sage-dim); }
+    .mock-bar.today { background: var(--sage); }
+
+    /* Sessions mock */
+    .mock-sessions { padding: 16px; }
+    .mock-section-hd { font-family: 'Cormorant Garamond', serif; font-size: .9rem; color: var(--text); margin-bottom: 10px; }
+    .mock-session-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 12px; }
+    .mock-session-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px;
+    }
+    .mock-sc-emoji { font-size: 1.2rem; margin-bottom: 6px; }
+    .mock-sc-name { font-size: .65rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .mock-sc-type { font-size: .55rem; color: var(--dim); margin-bottom: 6px; }
+    .mock-sc-dur {
+      display: inline-block; font-size: .55rem; background: var(--sage-dim);
+      color: var(--sage-lt); padding: 2px 7px; border-radius: 99px;
+    }
+    .mock-session-card.featured {
+      border-color: rgba(127,168,130,.3);
+      background: linear-gradient(135deg, rgba(127,168,130,.08), var(--surface));
+    }
+
+    /* Modal mock */
+    .mock-modal-overlay {
+      position: absolute; inset: 0;
+      background: rgba(10,14,10,.75);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mock-modal {
+      background: var(--surface); border: 1px solid rgba(127,168,130,.2);
+      border-radius: 16px; padding: 20px; width: 85%; text-align: center;
+    }
+    .mock-modal-emoji { font-size: 1.6rem; margin-bottom: 6px; }
+    .mock-modal-title { font-family: 'Cormorant Garamond', serif; font-size: .9rem; color: var(--text); margin-bottom: 4px; }
+    .mock-breath {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--sage-dim); border: 1.5px solid var(--sage);
+      margin: 10px auto; display: flex; align-items: center; justify-content: center;
+      font-size: .55rem; color: var(--sage); font-weight: 600;
+    }
+    .mock-timer { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text); margin-bottom: 10px; }
+    .mock-modal-btns { display: flex; gap: 6px; }
+    .mock-modal-btn-p { flex: 1; height: 28px; background: var(--sage); border-radius: 7px; font-size: .6rem; color: white; display:flex;align-items:center;justify-content:center; }
+    .mock-modal-btn-s { width: 40px; height: 28px; background: var(--s2); border-radius: 7px; font-size: .6rem; color: var(--muted); display:flex;align-items:center;justify-content:center; border: 1px solid var(--border); }
+
+    /* Historial mock */
+    .mock-history { padding: 16px; }
+    .mock-filter-row { display: flex; gap: 5px; margin-bottom: 12px; }
+    .mock-filter-chip {
+      padding: 4px 10px; border-radius: 99px; font-size: .58rem;
+      background: var(--s2); color: var(--dim); border: 1px solid var(--border);
+    }
+    .mock-filter-chip.on { background: var(--sage-dim); color: var(--sage-lt); border-color: transparent; }
+    .mock-history-item {
+      display: flex; gap: 8px; align-items: center;
+      padding: 9px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px;
+    }
+    .mock-hist-date { font-size: .55rem; color: var(--dim); min-width: 30px; text-align: center; }
+    .mock-hist-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink:0; }
+    .mock-hist-dot.g { background: var(--sage); }
+    .mock-hist-dot.a { background: var(--amber); }
+    .mock-hist-dot.b { background: var(--sky); }
+    .mock-hist-info { flex: 1; }
+    .mock-hist-name { height: 5px; background: var(--s2); border-radius: 99px; width: 60%; margin-bottom: 3px; }
+    .mock-hist-sub  { height: 4px; background: var(--border); border-radius: 99px; width: 40%; }
+    .mock-hist-badge { font-size: .5rem; background: var(--sage-dim); color: var(--sage-lt); padding: 2px 6px; border-radius: 4px; }
+    .mock-chart-area {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; margin-bottom: 8px;
+    }
+    .mock-line-chart {
+      height: 40px; position: relative; margin-top: 6px;
+    }
+    .mock-line-chart svg { width: 100%; height: 100%; }
+
+    /* Emocional mock */
+    .mock-emocional { padding: 16px; }
+    .mock-mood-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin-bottom: 12px; }
+    .mock-mood-card2 {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px; text-align: center;
+    }
+    .mock-mood-card2.selected { border-color: var(--sage); background: var(--sage-dim); }
+    .mock-mood-emoji2 { font-size: 1.2rem; margin-bottom: 4px; }
+    .mock-mood-name { font-size: .5rem; color: var(--dim); }
+    .mock-mood-name.on { color: var(--sage-lt); }
+    .mock-textarea {
+      width: 100%; height: 50px; background: var(--s2);
+      border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .mock-weekly-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; margin-bottom: 10px; }
+    .mock-week-day { text-align: center; }
+    .mock-week-circle {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--s2); border: 1px solid var(--border);
+      margin: 0 auto 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .6rem;
+    }
+    .mock-week-circle.filled { background: var(--sage-dim); border-color: var(--sage); }
+    .mock-week-circle.today  { background: var(--sage); border-color: var(--sage); }
+    .mock-week-lbl { font-size: .45rem; color: var(--dim); }
+
+    /* Perfil mock */
+    .mock-profile { padding: 16px; }
+    .mock-avatar-lg {
+      width: 50px; height: 50px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage), #4a6e4d);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 700; color: white;
+      margin: 0 auto 10px;
+    }
+    .mock-profile-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--text); text-align:center; margin-bottom: 2px; }
+    .mock-profile-email { font-size: .55rem; color: var(--dim); text-align: center; margin-bottom: 14px; }
+    .mock-profile-section { margin-bottom: 10px; }
+    .mock-profile-section-title { font-size: .6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
+    .mock-profile-field {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 7px; padding: 8px 10px; margin-bottom: 5px;
+      display: flex; justify-content: space-between;
+    }
+    .mock-pf-label { font-size: .6rem; color: var(--dim); }
+    .mock-pf-value { font-size: .6rem; color: var(--text); }
+
+    /* Pausas mock */
+    .mock-pausas { padding: 16px; }
+    .mock-calendar-strip { display: flex; gap: 5px; margin-bottom: 12px; overflow: hidden; }
+    .mock-cal-day { flex: 1; text-align: center; }
+    .mock-cal-num {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--s2); margin: 0 auto 3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .65rem; color: var(--muted);
+    }
+    .mock-cal-num.today { background: var(--sage); color: white; }
+    .mock-cal-lbl { font-size: .45rem; color: var(--dim); }
+    .mock-pausa-item {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px; margin-bottom: 6px;
+    }
+    .mock-time { font-size: .6rem; color: var(--muted); min-width: 28px; }
+    .mock-p-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .mock-p-dot.g { background: var(--sage); }
+    .mock-p-dot.a { background: var(--amber); }
+    .mock-p-dot.b { background: var(--sky); }
+    .mock-p-info { flex: 1; }
+    .mock-p-name-line { height: 5px; background: var(--s2); border-radius: 99px; width: 65%; margin-bottom: 3px; }
+    .mock-p-dur-line  { height: 4px; background: var(--border); border-radius: 99px; width: 35%; }
+    .mock-p-badge { font-size: .5rem; padding: 2px 6px; border-radius: 4px; }
+    .mock-p-badge.prox { background: var(--amber-dim); color: var(--amber); }
+    .mock-p-badge.hoy  { background: var(--sage-dim); color: var(--sage-lt); }
+
+    /* ── Screen footer info ── */
+    .screen-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .screen-tag {
+      font-size: .65rem; padding: 3px 9px; border-radius: 6px;
+      background: var(--s2); color: var(--muted);
+    }
+
+    /* ══ FLOW DIAGRAM ══ */
+    .flow-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      overflow-x: auto;
+    }
+    .flow {
+      display: flex; align-items: center; gap: 0;
+      min-width: 800px;
+    }
+    .flow-node {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: center;
+      min-width: 120px;
+    }
+    .flow-node.start { border-color: rgba(127,168,130,.4); background: var(--sage-dim); }
+    .flow-node.end   { border-color: rgba(201,153,74,.4);  background: var(--amber-dim); }
+    .flow-node-title { font-size: .8rem; font-weight: 600; color: var(--text); }
+    .flow-node-sub   { font-size: .65rem; color: var(--dim); margin-top: 3px; }
+    .flow-arrow {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 6px; gap: 2px;
+    }
+    .flow-line { width: 32px; height: 1px; background: var(--border); }
+    .flow-label { font-size: .55rem; color: var(--dim); }
+    .flow-chevron { color: var(--dim); font-size: .6rem; }
+    .flow-branch {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .flow-branch-row { display: flex; align-items: center; gap: 0; }
+
+    /* ══ COMPONENT LIBRARY ══ */
+    .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .comp-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .comp-name { font-size: .72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px; }
+
+    /* Button states */
+    .btn-demo { display: flex; flex-direction: column; gap: 8px; }
+    .btn-d {
+      height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: .72rem; font-weight: 500;
+    }
+    .btn-d.primary { background: linear-gradient(135deg, var(--sage), #4a6e4d); color: white; }
+    .btn-d.secondary { background: var(--s2); color: var(--muted); border: 1px solid var(--border); }
+    .btn-d.danger { background: rgba(201,122,122,.12); color: var(--rose); border: 1px solid rgba(201,122,122,.2); }
+    .btn-d.ghost { background: transparent; color: var(--sage-lt); border: 1px solid rgba(127,168,130,.25); }
+
+    /* Input states */
+    .input-demo { display: flex; flex-direction: column; gap: 6px; }
+    .input-d { height: 34px; border-radius: 9px; background: var(--s2); border: 1.5px solid var(--border); }
+    .input-d.focus { border-color: var(--sage); box-shadow: 0 0 0 3px rgba(127,168,130,.12); }
+    .input-d.error { border-color: var(--rose); }
+    .input-d.success { border-color: var(--sage); }
+
+    /* Badge demo */
+    .badge-demo { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge-d { padding: 4px 10px; border-radius: 99px; font-size: .65rem; font-weight: 600; }
+    .bd-green  { background: var(--sage-dim);  color: var(--sage-lt); }
+    .bd-amber  { background: var(--amber-dim); color: var(--amber); }
+    .bd-rose   { background: rgba(201,122,122,.12); color: var(--rose); }
+    .bd-sky    { background: rgba(122,173,201,.12); color: var(--sky); }
+    .bd-gray   { background: var(--s2); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Toast demo */
+    .toast-demo { display: flex; flex-direction: column; gap: 6px; }
+    .toast-d {
+      padding: 9px 12px; border-radius: 9px; font-size: .68rem;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .toast-d.success { background: rgba(74,140,92,.15); border: 1px solid rgba(74,140,92,.25); color: #6ec48a; }
+    .toast-d.error   { background: rgba(201,122,122,.12); border: 1px solid rgba(201,122,122,.2); color: var(--rose); }
+    .toast-d.info    { background: var(--s2); border: 1px solid var(--border); color: var(--muted); }
+
+    /* Card demo */
+    .card-demo { display: flex; flex-direction: column; gap: 6px; }
+    .card-d { background: var(--s2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .cd-title { font-size: .72rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .cd-body { height: 4px; background: var(--s3); border-radius: 99px; margin-bottom: 3px; }
+    .cd-body2 { height: 4px; background: var(--s3); border-radius: 99px; width: 65%; }
+
+    /* ══ FEATURES LIST ══ */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .feature-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px;
+      display: flex; gap: 14px;
+    }
+    .feature-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .fi-sage  { background: var(--sage-dim); }
+    .fi-amber { background: var(--amber-dim); }
+    .fi-sky   { background: rgba(122,173,201,.12); }
+    .fi-rose  { background: rgba(201,122,122,.12); }
+    .feature-text {}
+    .feature-text h4 { font-size: .88rem; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .feature-text p  { font-size: .75rem; color: var(--muted); line-height: 1.5; }
+    .feature-status {
+      font-size: .62rem; padding: 2px 8px; border-radius: 99px; margin-top: 8px; display: inline-block;
+    }
+    .fs-done { background: var(--sage-dim); color: var(--sage-lt); }
+    .fs-wip  { background: var(--amber-dim); color: var(--amber); }
+    .fs-next { background: rgba(122,173,201,.12); color: var(--sky); }
+
+    /* ══ ROADMAP ══ */
+    .roadmap { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .phase-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .phase-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 300; color: var(--dim);
+      line-height: 1; margin-bottom: 8px;
+    }
+    .phase-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 14px; }
+    .phase-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid var(--border);
+      font-size: .78rem;
+    }
+    .phase-item:last-child { border-bottom: none; }
+    .phase-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .pd-done { background: var(--sage); }
+    .pd-wip  { background: var(--amber); }
+    .pd-next { background: var(--sky); }
+    .pd-later{ background: var(--dim); }
+    .phase-item-text { color: var(--muted); }
+    .phase-item-text.done { color: var(--text); }
+
+    /* ══ FOOTER ══ */
+    .doc-footer {
+      border-top: 1px solid var(--border);
+      padding: 40px;
+      text-align: center;
+    }
+    .doc-footer h3 { font-family:'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--text); margin-bottom: 8px; }
+    .doc-footer p { font-size: .8rem; color: var(--dim); }
+
+    @media (max-width: 768px) {
+      .section { padding: 48px 20px; }
+      .screens-grid { grid-template-columns: 1fr; }
+      .roadmap { grid-template-columns: 1fr; }
+      .sticky-nav { padding: 0 16px; }
+      .comp-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     COVER
+══════════════════════════════════════ -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-grid"></div>
+  <div class="cover-content">
+    <div class="cover-badge">Design Document · v1.0</div>
+    <h1>Life<em>Balance</em></h1>
+    <p class="cover-sub">Wireframes, diseño de pantallas y sistema visual de la aplicación de bienestar emocional y productividad saludable.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="num">7</div>
+        <div class="lbl">Pantallas</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-meta-item">
+        <div class="num">4</div>
+        <div class="lbl">Tablas BD</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-meta-item">
+        <div class="num">HTML</div>
+        <div class="lbl">Tecnología</div>
+      </div>
+      <div class="cover-divider"></div>
+      <div class="cover-meta-item">
+        <div class="num">LS</div>
+        <div class="lbl">Storage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NAV ══ -->
+<nav class="sticky-nav">
+  <span class="nav-brand">LifeBalance</span>
+  <button class="nav-tab active" onclick="scrollTo('flujo')">Flujo</button>
+  <button class="nav-tab" onclick="scrollTo('pantallas')">Pantallas</button>
+  <button class="nav-tab" onclick="scrollTo('colores')">Colores</button>
+  <button class="nav-tab" onclick="scrollTo('tipografia')">Tipografía</button>
+  <button class="nav-tab" onclick="scrollTo('componentes')">Componentes</button>
+  <button class="nav-tab" onclick="scrollTo('funciones')">Funciones</button>
+  <button class="nav-tab" onclick="scrollTo('roadmap')">Roadmap</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     1. FLUJO DE NAVEGACIÓN
+══════════════════════════════════════ -->
+<div id="flujo">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">01</div>
+    <div class="section-info">
+      <h2>Flujo de navegación</h2>
+      <p>Cómo el usuario se mueve entre pantallas</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="flow-wrap">
+    <div style="display:flex;flex-direction:column;gap:20px;min-width:800px;">
+
+      <!-- Row 1 -->
+      <div style="display:flex;align-items:center;gap:0;">
+        <div class="flow-node start">
+          <div class="flow-node-title">🌐 Entrada</div>
+          <div class="flow-node-sub">index.html</div>
+        </div>
+        <div class="flow-arrow"><div class="flow-line"></div><div class="flow-chevron">▶</div></div>
+        <div class="flow-node">
+          <div class="flow-node-title">🔐 Auth</div>
+          <div class="flow-node-sub">login / registro</div>
+        </div>
+        <div class="flow-arrow"><div class="flow-line"></div><div class="flow-label">sesión OK</div><div class="flow-chevron">▶</div></div>
+        <div class="flow-node" style="border-color:rgba(127,168,130,.3)">
+          <div class="flow-node-title">🏠 Dashboard</div>
+          <div class="flow-node-sub">centro de control</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-left:20px;">
+          <div style="display:flex;align-items:center;gap:0;">
+            <div class="flow-arrow"><div class="flow-line" style="width:24px"></div><div class="flow-chevron">▶</div></div>
+            <div class="flow-node"><div class="flow-node-title">🧘 Sesiones</div><div class="flow-node-sub">catálogo</div></div>
+            <div class="flow-arrow"><div class="flow-line"></div><div class="flow-chevron">▶</div></div>
+            <div class="flow-node"><div class="flow-node-title">▶ Modal</div><div class="flow-node-sub">player activo</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0;">
+            <div class="flow-arrow"><div class="flow-line" style="width:24px"></div><div class="flow-chevron">▶</div></div>
+            <div class="flow-node"><div class="flow-node-title">📊 Historial</div><div class="flow-node-sub">seguimiento</div></div>
+            <div class="flow-arrow"><div class="flow-line"></div><div class="flow-chevron">▶</div></div>
+            <div class="flow-node"><div class="flow-node-title">💚 Emocional</div><div class="flow-node-sub">registro</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0;">
+            <div class="flow-arrow"><div class="flow-line" style="width:24px"></div><div class="flow-chevron">▶</div></div>
+            <div class="flow-node"><div class="flow-node-title">⏰ Pausas</div><div class="flow-node-sub">programación</div></div>
+            <div class="flow-arrow"><div class="flow-line"></div><div class="flow-chevron">▶</div></div>
+            <div class="flow-node end"><div class="flow-node-title">👤 Perfil</div><div class="flow-node-sub">configuración</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth guard note -->
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(201,153,74,.06);border:1px solid rgba(201,153,74,.15);border-radius:10px;">
+        <span style="font-size:.8rem;">🔒</span>
+        <span style="font-size:.75rem;color:var(--muted)"><strong style="color:var(--amber)">Auth Guard:</strong> Todas las pantallas excepto Auth verifican <code style="background:var(--s2);padding:1px 5px;border-radius:4px;font-size:.7rem;">lb_sesion</code> en localStorage. Si no existe → redirige a Auth automáticamente.</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     2. PANTALLAS
+══════════════════════════════════════ -->
+<div id="pantallas">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">02</div>
+    <div class="section-info">
+      <h2>Wireframes de pantallas</h2>
+      <p>Vista previa visual de cada módulo de la aplicación</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="screens-grid">
+
+    <!-- ── AUTH LOGIN ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Auth — Login</span>
+        <span class="screen-badge sb-done">✓ Hecho</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-auth">
+          <div class="mock-logo-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 3-5 4-5 7a5 5 0 0010 0c0-3-3.5-4-5-7z"/></svg>
+          </div>
+          <div class="mock-title-lg">LifeBalance</div>
+          <div class="mock-sub-sm">Bienestar emocional</div>
+          <div class="mock-tabs-row">
+            <div class="mock-tab on">Iniciar sesión</div>
+            <div class="mock-tab">Crear cuenta</div>
+          </div>
+          <div class="mock-field"><div class="mock-label">Correo</div><div class="mock-input filled"></div></div>
+          <div class="mock-field"><div class="mock-label">Contraseña</div><div class="mock-input"></div></div>
+          <div class="mock-btn-p">Ingresar</div>
+          <div class="mock-note">Datos guardados en tu navegador</div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">localStorage</span>
+        <span class="screen-tag">SHA-256</span>
+        <span class="screen-tag">Auth Guard</span>
+        <span class="screen-tag">Auto-login</span>
+      </div>
+    </div>
+
+    <!-- ── AUTH REGISTRO ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Auth — Registro</span>
+        <span class="screen-badge sb-done">✓ Hecho</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-auth">
+          <div class="mock-logo-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-1.5 3-5 4-5 7a5 5 0 0010 0c0-3-3.5-4-5-7z"/></svg>
+          </div>
+          <div class="mock-title-lg">LifeBalance</div>
+          <div class="mock-sub-sm">Crea tu cuenta</div>
+          <div class="mock-tabs-row">
+            <div class="mock-tab">Iniciar sesión</div>
+            <div class="mock-tab on">Crear cuenta</div>
+          </div>
+          <div class="mock-row2">
+            <div class="mock-field"><div class="mock-label">Nombre</div><div class="mock-input filled"></div></div>
+            <div class="mock-field"><div class="mock-label">Nacimiento</div><div class="mock-input"></div></div>
+          </div>
+          <div class="mock-field"><div class="mock-label">Sexo</div><div class="mock-input"></div></div>
+          <div class="mock-field"><div class="mock-label">Correo</div><div class="mock-input filled"></div></div>
+          <div class="mock-field"><div class="mock-label">Contraseña</div><div class="mock-input"></div></div>
+          <div class="mock-strength"><span class="ms-1"></span><span class="ms-2"></span><span class="ms-3"></span><span class="ms-4"></span></div>
+          <div class="mock-btn-p">Crear mi cuenta</div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Validación en tiempo real</span>
+        <span class="screen-tag">Barra de fortaleza</span>
+        <span class="screen-tag">Responsive</span>
+      </div>
+    </div>
+
+    <!-- ── DASHBOARD ── -->
+    <div class="screen-card" style="grid-column: span 2;">
+      <div class="screen-header">
+        <span class="screen-title">Dashboard — Centro de control</span>
+        <span class="screen-badge sb-done">✓ Hecho</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-dash">
+          <div class="mock-sidebar">
+            <div class="mock-sb-logo"></div>
+            <div class="mock-sb-item on"><div class="mock-sb-dot on"></div></div>
+            <div class="mock-sb-item"><div class="mock-sb-dot"></div></div>
+            <div class="mock-sb-item"><div class="mock-sb-dot"></div></div>
+            <div class="mock-sb-item"><div class="mock-sb-dot"></div></div>
+            <div class="mock-sb-item" style="margin-top:auto"><div class="mock-sb-dot"></div></div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-topbar">
+              <div><div class="mock-h">Buenas tardes, Ana 👋</div><div class="mock-date">Martes, 10 de marzo</div></div>
+              <div style="display:flex;gap:4px;">
+                <div style="width:22px;height:22px;background:var(--s2);border-radius:6px;border:1px solid var(--border);"></div>
+                <div style="width:22px;height:22px;background:var(--s2);border-radius:6px;border:1px solid var(--border);"></div>
+              </div>
+            </div>
+            <div class="mock-mood-card">
+              <div>
+                <div style="font-size:.55rem;color:var(--dim);margin-bottom:5px;">¿Cómo te sientes ahora?</div>
+                <div class="mock-emojis">
+                  <div class="mock-emoji-btn">😔</div>
+                  <div class="mock-emoji-btn">😐</div>
+                  <div class="mock-emoji-btn on">🙂</div>
+                  <div class="mock-emoji-btn">😊</div>
+                  <div class="mock-emoji-btn">🤩</div>
+                </div>
+              </div>
+              <div class="mock-streak">
+                <div style="font-size:.7rem;">🔥</div>
+                <div class="mock-streak-num">7</div>
+                <div class="mock-streak-lbl">días</div>
+              </div>
+            </div>
+            <div class="mock-stats">
+              <div class="mock-stat"><div class="mock-stat-icon"></div><div class="mock-stat-val">5</div><div class="mock-stat-lbl">Sesiones</div></div>
+              <div class="mock-stat"><div class="mock-stat-icon" style="background:var(--amber-dim)"></div><div class="mock-stat-val">82</div><div class="mock-stat-lbl">Minutos</div></div>
+              <div class="mock-stat"><div class="mock-stat-icon" style="background:rgba(122,173,201,.12)"></div><div class="mock-stat-val">7.2</div><div class="mock-stat-lbl">Ánimo</div></div>
+              <div class="mock-stat"><div class="mock-stat-icon" style="background:rgba(201,122,122,.12)"></div><div class="mock-stat-val">7</div><div class="mock-stat-lbl">Racha</div></div>
+            </div>
+            <div class="mock-two-col">
+              <div class="mock-panel">
+                <div class="mock-panel-title">Sesiones recomendadas</div>
+                <div class="mock-session-item"><div class="mock-session-thumb">🌬️</div><div class="mock-session-line"><div class="mock-sl1"></div><div class="mock-sl2"></div></div><div class="mock-play"></div></div>
+                <div class="mock-session-item"><div class="mock-session-thumb">🧘</div><div class="mock-session-line"><div class="mock-sl1"></div><div class="mock-sl2"></div></div><div class="mock-play"></div></div>
+                <div class="mock-session-item"><div class="mock-session-thumb">🤸</div><div class="mock-session-line"><div class="mock-sl1"></div><div class="mock-sl2"></div></div><div class="mock-play"></div></div>
+              </div>
+              <div class="mock-panel">
+                <div class="mock-panel-title">Estado emocional · 7 días</div>
+                <div class="mock-chart-bars">
+                  <div class="mock-bar" style="height:30%"></div>
+                  <div class="mock-bar" style="height:55%"></div>
+                  <div class="mock-bar" style="height:40%"></div>
+                  <div class="mock-bar" style="height:70%"></div>
+                  <div class="mock-bar" style="height:60%"></div>
+                  <div class="mock-bar" style="height:80%"></div>
+                  <div class="mock-bar today" style="height:75%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Sidebar nav</span>
+        <span class="screen-tag">Check-in emocional</span>
+        <span class="screen-tag">4 estadísticas</span>
+        <span class="screen-tag">Gráfica 7 días</span>
+        <span class="screen-tag">Sesiones rápidas</span>
+        <span class="screen-tag">Hábitos</span>
+        <span class="screen-tag">Próximas pausas</span>
+      </div>
+    </div>
+
+    <!-- ── SESIONES ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Módulo — Sesiones</span>
+        <span class="screen-badge sb-wip">En proceso</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-sessions">
+          <div class="mock-section-hd">Sesiones de bienestar</div>
+          <div class="mock-filter-row">
+            <div class="mock-filter-chip on">Todas</div>
+            <div class="mock-filter-chip">Respiración</div>
+            <div class="mock-filter-chip">Meditación</div>
+            <div class="mock-filter-chip">Estiramiento</div>
+          </div>
+          <div class="mock-session-grid">
+            <div class="mock-session-card featured">
+              <div class="mock-sc-emoji">🌬️</div>
+              <div class="mock-sc-name">Respiración 4-7-8</div>
+              <div class="mock-sc-type">Relajación · Ansiedad</div>
+              <div class="mock-sc-dur">5 min</div>
+            </div>
+            <div class="mock-session-card">
+              <div class="mock-sc-emoji">🧘</div>
+              <div class="mock-sc-name">Meditación guiada</div>
+              <div class="mock-sc-type">Mindfulness · Foco</div>
+              <div class="mock-sc-dur">10 min</div>
+            </div>
+            <div class="mock-session-card">
+              <div class="mock-sc-emoji">🤸</div>
+              <div class="mock-sc-name">Estiramiento escritorio</div>
+              <div class="mock-sc-type">Pausa activa</div>
+              <div class="mock-sc-dur">7 min</div>
+            </div>
+            <div class="mock-session-card">
+              <div class="mock-sc-emoji">🌊</div>
+              <div class="mock-sc-name">Body scan</div>
+              <div class="mock-sc-type">Relajación · Sueño</div>
+              <div class="mock-sc-dur">15 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Filtros por tipo</span>
+        <span class="screen-tag">Cards con duración</span>
+        <span class="screen-tag">Sesiones BD</span>
+      </div>
+    </div>
+
+    <!-- ── MODAL SESIÓN ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Modal — Player de sesión</span>
+        <span class="screen-badge sb-done">✓ Hecho</span>
+      </div>
+      <div class="screen-preview" style="position:relative;min-height:280px;">
+        <div class="mock-sessions" style="opacity:.25">
+          <div class="mock-session-grid">
+            <div class="mock-session-card"><div class="mock-sc-emoji">🌬️</div></div>
+            <div class="mock-session-card"><div class="mock-sc-emoji">🧘</div></div>
+          </div>
+        </div>
+        <div class="mock-modal-overlay">
+          <div class="mock-modal">
+            <div class="mock-modal-emoji">🌬️</div>
+            <div class="mock-modal-title">Respiración 4-7-8</div>
+            <div style="font-size:.55rem;color:var(--dim);margin-bottom:4px;">Técnica de relajación · 5 min</div>
+            <div class="mock-breath">Inhala</div>
+            <div class="mock-timer">4:32</div>
+            <div class="mock-modal-btns">
+              <div class="mock-modal-btn-p">⏸ Pausar</div>
+              <div class="mock-modal-btn-s">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Temporizador real</span>
+        <span class="screen-tag">Animación respiración</span>
+        <span class="screen-tag">Guardar en historial</span>
+      </div>
+    </div>
+
+    <!-- ── HISTORIAL ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Historial — Seguimiento</span>
+        <span class="screen-badge sb-wip">En proceso</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-history">
+          <div class="mock-section-hd">Mi historial</div>
+          <div class="mock-chart-area">
+            <div style="font-size:.55rem;color:var(--muted);margin-bottom:4px;">Actividad · últimas 4 semanas</div>
+            <div class="mock-line-chart">
+              <svg viewBox="0 0 200 40" fill="none">
+                <polyline points="0,35 28,28 56,20 84,25 112,12 140,18 168,8 196,15" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="0,35 28,28 56,20 84,25 112,12 140,18 168,8 196,15 196,40 0,40" fill="rgba(127,168,130,.08)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="mock-filter-row">
+            <div class="mock-filter-chip on">Todo</div>
+            <div class="mock-filter-chip">Esta semana</div>
+            <div class="mock-filter-chip">Este mes</div>
+          </div>
+          <div class="mock-history-item"><div class="mock-hist-date">Hoy</div><div class="mock-hist-dot g"></div><div class="mock-hist-info"><div class="mock-hist-name"></div><div class="mock-hist-sub"></div></div><div class="mock-hist-badge">✓ Completado</div></div>
+          <div class="mock-history-item"><div class="mock-hist-date">Ayer</div><div class="mock-hist-dot a"></div><div class="mock-hist-info"><div class="mock-hist-name"></div><div class="mock-hist-sub"></div></div><div class="mock-hist-badge">✓ Completado</div></div>
+          <div class="mock-history-item"><div class="mock-hist-date">Lun</div><div class="mock-hist-dot b"></div><div class="mock-hist-info"><div class="mock-hist-name"></div><div class="mock-hist-sub"></div></div><div class="mock-hist-badge">✓ Completado</div></div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Gráfica de actividad</span>
+        <span class="screen-tag">Filtros por fecha</span>
+        <span class="screen-tag">lb_seguimiento</span>
+      </div>
+    </div>
+
+    <!-- ── EMOCIONAL ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Registro emocional</span>
+        <span class="screen-badge sb-wip">En proceso</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-emocional">
+          <div class="mock-section-hd">¿Cómo te sientes hoy?</div>
+          <div class="mock-mood-grid">
+            <div class="mock-mood-card2"><div class="mock-mood-emoji2">😔</div><div class="mock-mood-name">Muy mal</div></div>
+            <div class="mock-mood-card2"><div class="mock-mood-emoji2">😐</div><div class="mock-mood-name">Regular</div></div>
+            <div class="mock-mood-card2 selected"><div class="mock-mood-emoji2">🙂</div><div class="mock-mood-name on">Bien</div></div>
+            <div class="mock-mood-card2"><div class="mock-mood-emoji2">😊</div><div class="mock-mood-name">Muy bien</div></div>
+            <div class="mock-mood-card2"><div class="mock-mood-emoji2">🤩</div><div class="mock-mood-name">Excelente</div></div>
+          </div>
+          <div style="font-size:.6rem;color:var(--muted);margin-bottom:5px;">Comentario (opcional)</div>
+          <div class="mock-textarea"></div>
+          <div style="font-size:.6rem;color:var(--muted);margin-bottom:6px;">Semana actual</div>
+          <div class="mock-weekly-grid">
+            <div class="mock-week-day"><div class="mock-week-circle filled">😐</div><div class="mock-week-lbl">L</div></div>
+            <div class="mock-week-day"><div class="mock-week-circle filled">🙂</div><div class="mock-week-lbl">M</div></div>
+            <div class="mock-week-day"><div class="mock-week-circle filled">😊</div><div class="mock-week-lbl">X</div></div>
+            <div class="mock-week-day"><div class="mock-week-circle filled">😔</div><div class="mock-week-lbl">J</div></div>
+            <div class="mock-week-day"><div class="mock-week-circle filled">🙂</div><div class="mock-week-lbl">V</div></div>
+            <div class="mock-week-day"><div class="mock-week-circle filled">😊</div><div class="mock-week-lbl">S</div></div>
+            <div class="mock-week-day"><div class="mock-week-circle today">🙂</div><div class="mock-week-lbl" style="color:var(--sage)">D</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Escala 1-10</span>
+        <span class="screen-tag">Comentario libre</span>
+        <span class="screen-tag">Vista semanal</span>
+        <span class="screen-tag">lb_registros_emocionales</span>
+      </div>
+    </div>
+
+    <!-- ── PAUSAS ACTIVAS ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Pausas activas</span>
+        <span class="screen-badge sb-next">Próximo</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-pausas">
+          <div class="mock-section-hd">Mis pausas programadas</div>
+          <div class="mock-calendar-strip">
+            <div class="mock-cal-day"><div class="mock-cal-num">7</div><div class="mock-cal-lbl">L</div></div>
+            <div class="mock-cal-day"><div class="mock-cal-num">8</div><div class="mock-cal-lbl">M</div></div>
+            <div class="mock-cal-day"><div class="mock-cal-num">9</div><div class="mock-cal-lbl">X</div></div>
+            <div class="mock-cal-day"><div class="mock-cal-num today">10</div><div class="mock-cal-lbl" style="color:var(--sage)">J</div></div>
+            <div class="mock-cal-day"><div class="mock-cal-num">11</div><div class="mock-cal-lbl">V</div></div>
+            <div class="mock-cal-day"><div class="mock-cal-num">12</div><div class="mock-cal-lbl">S</div></div>
+            <div class="mock-cal-day"><div class="mock-cal-num">13</div><div class="mock-cal-lbl">D</div></div>
+          </div>
+          <div class="mock-pausa-item"><div class="mock-time">10:30</div><div class="mock-p-dot a"></div><div class="mock-p-info"><div class="mock-p-name-line"></div><div class="mock-p-dur-line"></div></div><div class="mock-p-badge prox">Próxima</div></div>
+          <div class="mock-pausa-item"><div class="mock-time">12:00</div><div class="mock-p-dot g"></div><div class="mock-p-info"><div class="mock-p-name-line"></div><div class="mock-p-dur-line"></div></div><div class="mock-p-badge hoy">Hoy</div></div>
+          <div class="mock-pausa-item"><div class="mock-time">15:30</div><div class="mock-p-dot b"></div><div class="mock-p-info"><div class="mock-p-name-line"></div><div class="mock-p-dur-line"></div></div><div style="font-size:.5rem;color:var(--dim);">Tarde</div></div>
+          <div class="mock-pausa-item"><div class="mock-time">18:00</div><div class="mock-p-dot g"></div><div class="mock-p-info"><div class="mock-p-name-line"></div><div class="mock-p-dur-line"></div></div><div style="font-size:.5rem;color:var(--dim);">Tarde</div></div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Calendario semanal</span>
+        <span class="screen-tag">Recordatorios</span>
+        <span class="screen-tag">Notificaciones browser</span>
+      </div>
+    </div>
+
+    <!-- ── PERFIL ── -->
+    <div class="screen-card">
+      <div class="screen-header">
+        <span class="screen-title">Perfil — Mi cuenta</span>
+        <span class="screen-badge sb-next">Próximo</span>
+      </div>
+      <div class="screen-preview">
+        <div class="mock-profile">
+          <div class="mock-avatar-lg">A</div>
+          <div class="mock-profile-name">Ana García</div>
+          <div class="mock-profile-email">ana@correo.com</div>
+          <div class="mock-profile-section">
+            <div class="mock-profile-section-title">Información personal</div>
+            <div class="mock-profile-field"><span class="mock-pf-label">Nombre</span><span class="mock-pf-value">Ana García</span></div>
+            <div class="mock-profile-field"><span class="mock-pf-label">Correo</span><span class="mock-pf-value">ana@correo.com</span></div>
+            <div class="mock-profile-field"><span class="mock-pf-label">Fecha nac.</span><span class="mock-pf-value">15/03/1995</span></div>
+            <div class="mock-profile-field"><span class="mock-pf-label">Sexo</span><span class="mock-pf-value">Femenino</span></div>
+          </div>
+          <div class="mock-profile-section">
+            <div class="mock-profile-section-title">Preferencias</div>
+            <div class="mock-profile-field"><span class="mock-pf-label">Recordatorios</span><span class="mock-pf-value" style="color:var(--sage)">Activados</span></div>
+            <div class="mock-profile-field"><span class="mock-pf-label">Tema</span><span class="mock-pf-value">Oscuro</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="screen-footer">
+        <span class="screen-tag">Editar datos</span>
+        <span class="screen-tag">Preferencias</span>
+        <span class="screen-tag">Cerrar sesión</span>
+      </div>
+    </div>
+
+  </div><!-- /screens-grid -->
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     3. PALETA DE COLORES
+══════════════════════════════════════ -->
+<div id="colores">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">03</div>
+    <div class="section-info">
+      <h2>Sistema de color</h2>
+      <p>Paleta completa y semántica de LifeBalance</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div style="margin-bottom:24px;">
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Colores primarios · Tema oscuro (Dashboard)</div>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-color" style="background:#0f1410"></div><div class="swatch-info"><div class="swatch-name">Background</div><div class="swatch-hex">#0f1410</div><div class="swatch-use">Fondo principal</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#161d17"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#161d17</div><div class="swatch-use">Cards, panels</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1d2820"></div><div class="swatch-info"><div class="swatch-name">Surface 2</div><div class="swatch-hex">#1d2820</div><div class="swatch-use">Items internos</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#7fa882"></div><div class="swatch-info"><div class="swatch-name">Sage</div><div class="swatch-hex">#7fa882</div><div class="swatch-use">Acción principal</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#a8c9ab"></div><div class="swatch-info"><div class="swatch-name">Sage Light</div><div class="swatch-hex">#a8c9ab</div><div class="swatch-use">Texto activo</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c9994a"></div><div class="swatch-info"><div class="swatch-name">Amber</div><div class="swatch-hex">#c9994a</div><div class="swatch-use">Alertas, racha</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#c97a7a"></div><div class="swatch-info"><div class="swatch-name">Rose</div><div class="swatch-hex">#c97a7a</div><div class="swatch-use">Errores, peligro</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#7aadc9"></div><div class="swatch-info"><div class="swatch-name">Sky</div><div class="swatch-hex">#7aadc9</div><div class="swatch-use">Info, mindfulness</div></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-size:.75rem;color:var(--muted);margin-bottom:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">Colores primarios · Tema claro (Auth)</div>
+    <div class="palette">
+      <div class="swatch"><div class="swatch-color" style="background:#f5f0e8"></div><div class="swatch-info"><div class="swatch-name">Cream</div><div class="swatch-hex">#f5f0e8</div><div class="swatch-use">Fondo auth</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#e8ddd0"></div><div class="swatch-info"><div class="swatch-name">Warm</div><div class="swatch-hex">#e8ddd0</div><div class="swatch-use">Tabs, elementos</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#5c4a3a"></div><div class="swatch-info"><div class="swatch-name">Earth</div><div class="swatch-hex">#5c4a3a</div><div class="swatch-use">Texto principal</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#8a7060"></div><div class="swatch-info"><div class="swatch-name">Earth Light</div><div class="swatch-hex">#8a7060</div><div class="swatch-use">Texto secundario</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#7a9e7e"></div><div class="swatch-info"><div class="swatch-name">Sage (light)</div><div class="swatch-hex">#7a9e7e</div><div class="swatch-use">Botón primario</div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     4. TIPOGRAFÍA
+══════════════════════════════════════ -->
+<div id="tipografia">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">04</div>
+    <div class="section-info">
+      <h2>Sistema tipográfico</h2>
+      <p>Dos fuentes, roles claros, jerarquía consistente</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="type-samples">
+    <div class="type-row">
+      <div class="type-meta"><div class="tm-name">Display</div><div class="tm-spec">Cormorant Garamond<br/>Weight 300 italic</div></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;font-style:italic;color:var(--text);line-height:1;">Bienestar emocional</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="tm-name">Heading 1</div><div class="tm-spec">Cormorant Garamond<br/>Weight 400 · 2.2rem</div></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;color:var(--text);line-height:1.1;">Sesiones recomendadas</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="tm-name">Heading 2</div><div class="tm-spec">Cormorant Garamond<br/>Weight 400 · 1.5rem</div></div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--text);">Estado emocional · 7 días</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="tm-name">Body</div><div class="tm-spec">Outfit<br/>Weight 400 · 0.9rem</div></div>
+      <div style="font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--muted);line-height:1.6;">Toma una pausa activa cada 90 minutos para mantener tu concentración y bienestar durante el día laboral.</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="tm-name">Label</div><div class="tm-spec">Outfit<br/>Weight 600 · 0.72rem<br/>uppercase</div></div>
+      <div style="font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;">Correo electrónico</div>
+    </div>
+    <div class="type-row">
+      <div class="type-meta"><div class="tm-name">Stat</div><div class="tm-spec">Cormorant Garamond<br/>Weight 300 · 3rem</div></div>
+      <div style="display:flex;gap:32px;align-items:flex-end;">
+        <div><div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--sage);line-height:1;">7</div><div style="font-size:.7rem;color:var(--dim);">días de racha</div></div>
+        <div><div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--amber);line-height:1;">82</div><div style="font-size:.7rem;color:var(--dim);">minutos</div></div>
+        <div><div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--text);line-height:1;">7.2</div><div style="font-size:.7rem;color:var(--dim);">ánimo promedio</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     5. COMPONENTES
+══════════════════════════════════════ -->
+<div id="componentes">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">05</div>
+    <div class="section-info">
+      <h2>Librería de componentes</h2>
+      <p>Elementos reutilizables del design system</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <div class="comp-name">Botones</div>
+      <div class="btn-demo">
+        <div class="btn-d primary">Acción principal</div>
+        <div class="btn-d secondary">Acción secundaria</div>
+        <div class="btn-d ghost">Ver todos →</div>
+        <div class="btn-d danger">Cerrar sesión</div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Inputs</div>
+      <div class="input-demo">
+        <div style="font-size:.6rem;color:var(--dim);margin-bottom:2px;">Default</div>
+        <div class="input-d"></div>
+        <div style="font-size:.6rem;color:var(--sage);margin-top:4px;margin-bottom:2px;">Focus</div>
+        <div class="input-d focus"></div>
+        <div style="font-size:.6rem;color:var(--rose);margin-top:4px;margin-bottom:2px;">Error</div>
+        <div class="input-d error"></div>
+        <div style="font-size:.6rem;color:var(--sage);margin-top:4px;margin-bottom:2px;">Success</div>
+        <div class="input-d success"></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Badges / Pills</div>
+      <div class="badge-demo">
+        <div class="badge-d bd-green">Completado</div>
+        <div class="badge-d bd-amber">Próximo</div>
+        <div class="badge-d bd-rose">Error</div>
+        <div class="badge-d bd-sky">Info</div>
+        <div class="badge-d bd-gray">Pendiente</div>
+        <div class="badge-d bd-green">✓ Hecho</div>
+        <div class="badge-d bd-amber">En proceso</div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Toasts</div>
+      <div class="toast-demo">
+        <div class="toast-d success">🌿 Sesión completada</div>
+        <div class="toast-d error">⚠ Contraseña incorrecta</div>
+        <div class="toast-d info">📊 Datos actualizados</div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Cards</div>
+      <div class="card-demo">
+        <div class="card-d"><div class="cd-title">Meditación guiada</div><div class="cd-body"></div><div class="cd-body2"></div></div>
+        <div class="card-d" style="border-color:rgba(127,168,130,.25);background:linear-gradient(135deg,rgba(127,168,130,.06),var(--s2))"><div class="cd-title" style="color:var(--sage-lt)">⭐ Recomendado</div><div class="cd-body"></div><div class="cd-body2"></div></div>
+      </div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-name">Estado emocional</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+        <div style="text-align:center;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:4px;">😔</div>
+          <div style="font-size:.6rem;color:var(--dim);">1-2</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:4px;">😐</div>
+          <div style="font-size:.6rem;color:var(--dim);">3-4</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--sage-dim);border:1.5px solid var(--sage);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:4px;">🙂</div>
+          <div style="font-size:.6rem;color:var(--sage-lt);">5-6</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:4px;">😊</div>
+          <div style="font-size:.6rem;color:var(--dim);">7-8</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:4px;">🤩</div>
+          <div style="font-size:.6rem;color:var(--dim);">9-10</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     6. FUNCIONES
+══════════════════════════════════════ -->
+<div id="funciones">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">06</div>
+    <div class="section-info">
+      <h2>Funcionalidades del sistema</h2>
+      <p>Qué hace cada módulo y su estado actual</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="features-grid">
+    <div class="feature-item"><div class="feature-icon fi-sage">🔐</div><div class="feature-text"><h4>Autenticación completa</h4><p>Registro, login, logout y auto-login con sesión persistente en localStorage. Hash SHA-256.</p><span class="feature-status fs-done">✓ Completado</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-sage">🏠</div><div class="feature-text"><h4>Dashboard principal</h4><p>Check-in emocional, estadísticas, sesiones rápidas, gráfica 7 días, hábitos y próximas pausas.</p><span class="feature-status fs-done">✓ Completado</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-sage">▶</div><div class="feature-text"><h4>Player de sesiones</h4><p>Modal con temporizador real, animación de respiración 4-7-8, pausa/reanudar y registro automático.</p><span class="feature-status fs-done">✓ Completado</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-amber">🧘</div><div class="feature-text"><h4>Módulo de sesiones</h4><p>Catálogo completo con filtros por tipo, cards visuales, búsqueda y favoritos.</p><span class="feature-status fs-wip">En proceso</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-amber">📊</div><div class="feature-text"><h4>Historial completo</h4><p>Vista de todas las sesiones completadas, gráfica de actividad y filtros por fecha.</p><span class="feature-status fs-wip">En proceso</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-amber">💚</div><div class="feature-text"><h4>Registro emocional</h4><p>Pantalla dedicada con escala de ánimo, comentario, historial semanal y tendencias.</p><span class="feature-status fs-wip">En proceso</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-sky">⏰</div><div class="feature-text"><h4>Pausas activas</h4><p>Programar recordatorios con Notification API del navegador, calendario semanal.</p><span class="feature-status fs-next">Próximo</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-sky">👤</div><div class="feature-text"><h4>Perfil de usuario</h4><p>Editar datos personales, preferencias de notificación y configuración de la app.</p><span class="feature-status fs-next">Próximo</span></div></div>
+    <div class="feature-item"><div class="feature-icon fi-sky">🌙</div><div class="feature-text"><h4>Tema claro / oscuro</h4><p>Toggle entre el tema oscuro del dashboard y claro del auth. Persistente en localStorage.</p><span class="feature-status fs-next">Próximo</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     7. ROADMAP
+══════════════════════════════════════ -->
+<div id="roadmap">
+<div class="section">
+  <div class="section-label">
+    <div class="section-num">07</div>
+    <div class="section-info">
+      <h2>Roadmap de desarrollo</h2>
+      <p>Plan de construcción por fases</p>
+    </div>
+  </div>
+  <div class="section-divider"></div>
+
+  <div class="roadmap">
+    <div class="phase-card" style="border-color:rgba(127,168,130,.2);">
+      <div class="phase-num" style="color:var(--sage);">01</div>
+      <div class="phase-title">Fundamentos ✓</div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">Diseño visual completo</div></div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">Auth — Login y registro</div></div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">localStorage como base de datos</div></div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">Dashboard principal</div></div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">Check-in emocional</div></div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">Modal player de sesiones</div></div>
+      <div class="phase-item"><div class="phase-dot pd-done"></div><div class="phase-item-text done">Responsive design</div></div>
+    </div>
+
+    <div class="phase-card" style="border-color:rgba(201,153,74,.2);">
+      <div class="phase-num" style="color:var(--amber);">02</div>
+      <div class="phase-title">Contenido y seguimiento</div>
+      <div class="phase-item"><div class="phase-dot pd-wip"></div><div class="phase-item-text">Módulo de sesiones completo</div></div>
+      <div class="phase-item"><div class="phase-dot pd-wip"></div><div class="phase-item-text">Historial de seguimiento</div></div>
+      <div class="phase-item"><div class="phase-dot pd-wip"></div><div class="phase-item-text">Registro emocional dedicado</div></div>
+      <div class="phase-item"><div class="phase-dot pd-next"></div><div class="phase-item-text">Pausas activas programadas</div></div>
+      <div class="phase-item"><div class="phase-dot pd-next"></div><div class="phase-item-text">Notificaciones del browser</div></div>
+      <div class="phase-item"><div class="phase-dot pd-next"></div><div class="phase-item-text">Perfil de usuario</div></div>
+    </div>
+
+    <div class="phase-card">
+      <div class="phase-num">03</div>
+      <div class="phase-title">Personalización</div>
+      <div class="phase-item"><div class="phase-dot pd-later"></div><div class="phase-item-text">Recomendaciones por nivel de estrés</div></div>
+      <div class="phase-item"><div class="phase-dot pd-later"></div><div class="phase-item-text">Estadísticas avanzadas</div></div>
+      <div class="phase-item"><div class="phase-dot pd-later"></div><div class="phase-item-text">Tema claro / oscuro</div></div>
+      <div class="phase-item"><div class="phase-dot pd-later"></div><div class="phase-item-text">Exportar datos personales</div></div>
+      <div class="phase-item"><div class="phase-dot pd-later"></div><div class="phase-item-text">Migración a backend real</div></div>
+      <div class="phase-item"><div class="phase-dot pd-later"></div><div class="phase-item-text">App móvil (PWA)</div></div>
+    </div>
+  </div>
+
+  <!-- localStorage schema -->
+  <div style="margin-top:40px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;">
+    <div style="font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:18px;">Esquema de datos — localStorage</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
+      <div style="background:var(--s2);border-radius:10px;padding:14px;border:1px solid var(--border);">
+        <div style="font-size:.72rem;font-weight:700;color:var(--sage-lt);margin-bottom:8px;font-family:monospace;">lb_usuarios [ ]</div>
+        <div style="font-size:.68rem;color:var(--dim);line-height:1.8;font-family:monospace;">id · bigint<br/>nombre · varchar<br/>correo · varchar<br/>contraseña_hash · text<br/>fecha_nacimiento · date<br/>sexo · varchar<br/>fecha_creacion · timestamp</div>
+      </div>
+      <div style="background:var(--s2);border-radius:10px;padding:14px;border:1px solid var(--border);">
+        <div style="font-size:.72rem;font-weight:700;color:var(--amber);margin-bottom:8px;font-family:monospace;">lb_registros_emocionales [ ]</div>
+        <div style="font-size:.68rem;color:var(--dim);line-height:1.8;font-family:monospace;">id · bigint<br/>usuario_id · bigint FK<br/>nivel_animo · int (1-10)<br/>comentario · text<br/>fecha · date</div>
+      </div>
+      <div style="background:var(--s2);border-radius:10px;padding:14px;border:1px solid var(--border);">
+        <div style="font-size:.72rem;font-weight:700;color:var(--sky);margin-bottom:8px;font-family:monospace;">lb_seguimiento [ ]</div>
+        <div style="font-size:.68rem;color:var(--dim);line-height:1.8;font-family:monospace;">id · bigint<br/>usuario_id · bigint FK<br/>sesion_id · bigint FK<br/>completado · boolean<br/>fecha · date</div>
+      </div>
+      <div style="background:var(--s2);border-radius:10px;padding:14px;border:1px solid var(--border);">
+        <div style="font-size:.72rem;font-weight:700;color:var(--rose);margin-bottom:8px;font-family:monospace;">lb_sesion { }</div>
+        <div style="font-size:.68rem;color:var(--dim);line-height:1.8;font-family:monospace;">id · bigint<br/>nombre · varchar<br/>correo · varchar<br/><br/><span style="color:var(--dim);font-style:italic;">Sesión activa del usuario</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <h3>LifeBalance · Design System v1.0</h3>
+  <p>HTML · CSS · JavaScript · localStorage · Desarrollado con propósito educativo</p>
+</div>
+
+<script>
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Highlight active nav on scroll
+  const sections = ['flujo','pantallas','colores','tipografia','componentes','funciones','roadmap'];
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    document.querySelectorAll('.nav-tab').forEach((t, i) => {
+      t.classList.toggle('active', sections[i] === current);
+    });
+  });
+</script>
+</body>
+</html>

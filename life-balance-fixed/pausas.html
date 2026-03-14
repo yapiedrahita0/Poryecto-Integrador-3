@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeBalance — Pausas activas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/pausas.css"/>
+</head>
+<body>
+<div class="glow-tl"></div>
+<div class="glow-br"></div>
+<div id="toast" class="toast"></div>
+
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h2>Pausas activas</h2>
+      <span>Programa recordatorios para mantenerte equilibrado</span>
+    </div>
+    <div class="topbar-right">
+      <a href="dashboard.html" class="icon-btn" title="Dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+<div class="page-hd fadein">
+      <h1>Pausas activas</h1>
+      <p>Programa recordatorios para mantenerte equilibrado durante el día</p>
+    </div>
+
+    <!-- Próxima pausa -->
+    <div class="next-pause fadein" id="next-pause-card">
+      <div>
+        <div class="np-tag">⏰ Próxima pausa</div>
+        <div class="np-time" id="np-time">—</div>
+        <div class="np-name" id="np-name">Sin pausas programadas</div>
+        <div class="np-meta" id="np-meta">Agrega tu primera pausa abajo</div>
+        <button class="btn-notify" id="btn-notify" onclick="pedirPermiso()">🔔 Activar notificaciones</button>
+      </div>
+      <div class="np-countdown">
+        <div class="np-countdown-val" id="np-countdown">—</div>
+        <div class="np-countdown-lbl">para la próxima pausa</div>
+      </div>
+    </div>
+
+    <!-- Horario del día -->
+    <div class="schedule-panel fadein">
+      <div class="panel-hd">
+        <h2>Mis pausas de hoy</h2>
+        <button class="btn-add" onclick="toggleForm()">+ Nueva pausa</button>
+      </div>
+
+      <!-- Formulario -->
+      <div class="add-form" id="add-form">
+        <h3>Programar nueva pausa</h3>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Hora</label>
+            <input type="time" id="form-hora" value="10:00"/>
+          </div>
+          <div class="form-field">
+            <label>Sesión</label>
+            <select id="form-sesion">
+              <option value="1">🌬️ Respiración 4-7-8 (5 min)</option>
+              <option value="2">🧘 Meditación guiada (10 min)</option>
+              <option value="3">🤸 Estiramiento escritorio (7 min)</option>
+              <option value="4">🌊 Body scan (15 min)</option>
+              <option value="5">⬜ Respiración box (5 min)</option>
+              <option value="6">🚶 Caminata mindful (10 min)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Repetir</label>
+            <select id="form-repeat">
+              <option value="hoy">Solo hoy</option>
+              <option value="diario" selected>Todos los días</option>
+              <option value="laboral">Días laborales (L–V)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Nota (opcional)</label>
+            <input type="text" id="form-nota" placeholder="Ej: Antes del almuerzo"/>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save-pausa" onclick="guardarPausa()">Guardar pausa</button>
+          <button class="btn-cancel" onclick="toggleForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="pausa-list" id="pausa-list"></div>
+    </div>
+
+    <!-- Tips -->
+    <div class="fadein">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--text);margin-bottom:16px;">¿Por qué hacer pausas activas?</div>
+      <div class="tips-grid">
+        <div class="tip-card"><div class="tip-emoji">🧠</div><div class="tip-title">Mejora el foco</div><div class="tip-desc">Descansos de 5–10 min cada 90 min aumentan la productividad hasta un 25% más.</div></div>
+        <div class="tip-card"><div class="tip-emoji">💪</div><div class="tip-title">Reduce tensión muscular</div><div class="tip-desc">El trabajo sedentario acumula tensión en hombros, cuello y espalda. Los estiramientos la liberan.</div></div>
+        <div class="tip-card"><div class="tip-emoji">💚</div><div class="tip-title">Regula el estrés</div><div class="tip-desc">La respiración consciente activa el sistema nervioso parasimpático, reduciendo el cortisol.</div></div>
+        <div class="tip-card"><div class="tip-emoji">⚡</div><div class="tip-title">Más energía</div><div class="tip-desc">Pausas cortas de movimiento reactivan la circulación y previenen la fatiga mental de la tarde.</div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/lb.js"></script>
+<script src="js/pausas.js"></script>
+</body>
+</html>

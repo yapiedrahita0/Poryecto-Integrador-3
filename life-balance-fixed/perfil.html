@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LifeBalance — Mi perfil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/global.css"/>
+  <link rel="stylesheet" href="css/perfil.css"/>
+</head>
+<body>
+<div class="glow-tl"></div>
+<div class="glow-br"></div>
+<div id="toast" class="toast"></div>
+
+<div class="layout">
+  <aside class="sidebar"></aside>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <h2>Mi perfil</h2>
+      <span>Tu información personal y configuración</span>
+    </div>
+    <div class="topbar-right">
+      <a href="dashboard.html" class="icon-btn" title="Dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="main">
+<div class="page-hd fadein">
+      <h1>Mi perfil</h1>
+      <p>Tu información personal y configuración</p>
+    </div>
+
+    <!-- Hero -->
+    <div class="profile-hero fadein">
+      <div class="avatar-lg" id="hero-avatar">A</div>
+      <div class="hero-info">
+        <h2 id="hero-name">—</h2>
+        <div class="email" id="hero-email">—</div>
+        <div class="member-since" id="hero-since">—</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hs-item"><div class="hs-val" id="hs-sesiones">0</div><div class="hs-lbl">Sesiones</div></div>
+        <div class="hs-item"><div class="hs-val" id="hs-racha">0</div><div class="hs-lbl">Racha</div></div>
+        <div class="hs-item"><div class="hs-val" id="hs-dias">0</div><div class="hs-lbl">Días activos</div></div>
+      </div>
+    </div>
+
+    <!-- Datos personales -->
+    <div class="edit-panel fadein">
+      <div class="panel-hd">
+        <h2>Información personal</h2>
+        <button class="btn-edit" id="btn-edit" onclick="toggleEdit()">✏️ Editar</button>
+      </div>
+      <div class="fields-grid" id="fields-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="save-row" id="save-row" style="display:none;">
+        <button class="btn-save-profile" onclick="guardarPerfil()">Guardar cambios</button>
+        <button class="btn-cancel-edit" onclick="cancelarEdit()">Cancelar</button>
+      </div>
+    </div>
+
+    <!-- Logros -->
+    <div class="edit-panel fadein">
+      <div class="panel-hd"><h2>Logros desbloqueados</h2></div>
+      <div class="logros-grid" id="logros-grid"></div>
+    </div>
+
+    <!-- Peligroso -->
+    <div class="danger-panel fadein">
+      <h2>Zona de datos</h2>
+      <div class="danger-row">
+        <div class="danger-info"><h4>Exportar mis datos</h4><p>Descarga un JSON con todo tu historial de sesiones y registros emocionales.</p></div>
+        <button class="btn-danger" onclick="exportarDatos()">⬇ Exportar</button>
+      </div>
+      <div class="danger-row">
+        <div class="danger-info"><h4>Cerrar sesión</h4><p>Sales de tu cuenta en este dispositivo.</p></div>
+        <button class="btn-danger" onclick="LB.logout()">Salir</button>
+      </div>
+      <div class="danger-row">
+        <div class="danger-info"><h4>Borrar todos mis datos</h4><p>Elimina permanentemente tu historial, registros emocionales y configuración.</p></div>
+        <button class="btn-danger" onclick="borrarDatos()">🗑 Borrar todo</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/lb.js"></script>
+<script src="js/perfil.js"></script>
+</body>
+</html>
